@@ -1,5 +1,29 @@
 [
   {
+    "type": "筋力トレーニング",
+    "date": "2026-11-30",
+    "dist": 0.0,
+    "time": 6.26,
+    "avgHR": 117,
+    "maxHR": 145,
+    "np": null,
+    "tss": 0.0,
+    "p20": null,
+    "name": "筋トレ"
+  },
+  {
+    "type": "仮想サイクリング",
+    "date": "2026-11-30",
+    "dist": 11.607,
+    "time": 30.8,
+    "avgHR": 104,
+    "maxHR": 123,
+    "np": 102,
+    "tss": 0.0,
+    "p20": null,
+    "name": "Al Ula 仮想サイクリング"
+  },
+  {
     "type": "table_tennis",
     "date": "2026-11-29",
     "dist": 0.194,
