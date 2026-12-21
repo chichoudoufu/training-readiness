@@ -145,7 +145,10 @@ def fetch_day_hr(d):
         hr = client.get_heart_rates(ds) or {}
         if result['resting_hr'] is None and hr.get('restingHeartRate'):
             result['resting_hr'] = int(hr['restingHeartRate'])
-        values = [v for v in (hr.get('heartRateValues') or []) if v and v[1] is not None]
+        values = sorted(
+            (v for v in (hr.get('heartRateValues') or []) if v and v[1] is not None),
+            key=lambda v: v[0],
+        )
         if sleep_end_ms and values:
             before = [v for v in values if v[0] < sleep_end_ms]
             if before:
@@ -162,7 +165,11 @@ try:
     for i in range(7, 0, -1):
         d = today_jst - timedelta(days=i)
         day = fetch_day_hr(d)
-        history.append({'date': day['date'], 'resting_hr': day['resting_hr']})
+        history.append({
+            'date': day['date'],
+            'resting_hr': day['resting_hr'],
+            'pre_wake_hr': day['pre_wake_hr'],
+        })
     hr_out['resting_hr_history'] = history
     hr_out['fetched_at'] = datetime.now(JST).isoformat()
     with open('heart_rate.json', 'w') as f:
