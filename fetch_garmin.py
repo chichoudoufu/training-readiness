@@ -109,3 +109,64 @@ with open('activities.json', 'w') as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 
 print(f"Saved {len(out)} activities to activities.json")
+
+# --- Heart rate / sleep for morning notification ---
+from datetime import timezone
+
+JST = timezone(timedelta(hours=9))
+today_jst = datetime.now(JST).date()
+
+def fetch_day_hr(d):
+    """Return dict for one date (JST) or None values when unavailable."""
+    ds = d.strftime('%Y-%m-%d')
+    result = {
+        'date': ds,
+        'sleep_start': None,
+        'sleep_end': None,
+        'pre_wake_hr': None,
+        'pre_wake_hr_at': None,
+        'resting_hr': None,
+    }
+    sleep_end_ms = None
+    try:
+        sleep = client.get_sleep_data(ds) or {}
+        dto = sleep.get('dailySleepDTO') or {}
+        start_ms = dto.get('sleepStartTimestampGMT')
+        sleep_end_ms = dto.get('sleepEndTimestampGMT')
+        if start_ms:
+            result['sleep_start'] = datetime.fromtimestamp(start_ms / 1000, JST).isoformat()
+        if sleep_end_ms:
+            result['sleep_end'] = datetime.fromtimestamp(sleep_end_ms / 1000, JST).isoformat()
+        if dto.get('restingHeartRate'):
+            result['resting_hr'] = int(dto['restingHeartRate'])
+    except Exception as e:
+        print(f"Sleep fetch warning {ds}: {e}")
+    try:
+        hr = client.get_heart_rates(ds) or {}
+        if result['resting_hr'] is None and hr.get('restingHeartRate'):
+            result['resting_hr'] = int(hr['restingHeartRate'])
+        values = [v for v in (hr.get('heartRateValues') or []) if v and v[1] is not None]
+        if sleep_end_ms and values:
+            before = [v for v in values if v[0] < sleep_end_ms]
+            if before:
+                ts, bpm = before[-1]
+                result['pre_wake_hr'] = int(bpm)
+                result['pre_wake_hr_at'] = datetime.fromtimestamp(ts / 1000, JST).isoformat()
+    except Exception as e:
+        print(f"Heart rate fetch warning {ds}: {e}")
+    return result
+
+try:
+    hr_out = fetch_day_hr(today_jst)
+    history = []
+    for i in range(7, 0, -1):
+        d = today_jst - timedelta(days=i)
+        day = fetch_day_hr(d)
+        history.append({'date': day['date'], 'resting_hr': day['resting_hr']})
+    hr_out['resting_hr_history'] = history
+    hr_out['fetched_at'] = datetime.now(JST).isoformat()
+    with open('heart_rate.json', 'w') as f:
+        json.dump(hr_out, f, ensure_ascii=False, indent=2)
+    print(f"Saved heart_rate.json: {hr_out['date']} pre_wake={hr_out['pre_wake_hr']} resting={hr_out['resting_hr']}")
+except Exception as e:
+    print(f"Heart rate section failed: {e}")
