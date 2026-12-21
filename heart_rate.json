@@ -8,32 +8,39 @@
   "resting_hr_history": [
     {
       "date": "2026-12-14",
-      "resting_hr": 51
+      "resting_hr": 51,
+      "pre_wake_hr": 55
     },
     {
       "date": "2026-12-15",
-      "resting_hr": 48
+      "resting_hr": 48,
+      "pre_wake_hr": 55
     },
     {
       "date": "2026-12-16",
-      "resting_hr": 53
+      "resting_hr": 53,
+      "pre_wake_hr": 56
     },
     {
       "date": "2026-12-17",
-      "resting_hr": 52
+      "resting_hr": 52,
+      "pre_wake_hr": 72
     },
     {
       "date": "2026-12-18",
-      "resting_hr": 48
+      "resting_hr": 48,
+      "pre_wake_hr": 52
     },
     {
       "date": "2026-12-19",
-      "resting_hr": 50
+      "resting_hr": 50,
+      "pre_wake_hr": 61
     },
     {
       "date": "2026-12-20",
-      "resting_hr": 48
+      "resting_hr": 48,
+      "pre_wake_hr": 56
     }
   ],
-  "fetched_at": "2026-12-21T12:53:01.538420+09:00"
+  "fetched_at": "2026-12-21T12:56:42.809659+09:00"
 }
