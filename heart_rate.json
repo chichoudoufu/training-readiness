@@ -1,16 +1,11 @@
 {
-  "date": "2026-12-23",
-  "sleep_start": "2026-12-22T21:00:13+09:00",
-  "sleep_end": "2026-12-23T06:10:13+09:00",
-  "pre_wake_hr": 49,
-  "pre_wake_hr_at": "2026-12-23T06:10:00+09:00",
-  "resting_hr": 45,
+  "date": "2026-12-24",
+  "sleep_start": null,
+  "sleep_end": null,
+  "pre_wake_hr": null,
+  "pre_wake_hr_at": null,
+  "resting_hr": 49,
   "resting_hr_history": [
-    {
-      "date": "2026-12-16",
-      "resting_hr": 53,
-      "pre_wake_hr": 56
-    },
     {
       "date": "2026-12-17",
       "resting_hr": 52,
@@ -40,7 +35,12 @@
       "date": "2026-12-22",
       "resting_hr": 50,
       "pre_wake_hr": 54
+    },
+    {
+      "date": "2026-12-23",
+      "resting_hr": 45,
+      "pre_wake_hr": 49
     }
   ],
-  "fetched_at": "2026-12-23T22:30:20.394586+09:00"
+  "fetched_at": "2026-12-24T05:31:45.398517+09:00"
 }
