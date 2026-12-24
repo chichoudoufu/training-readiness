@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
-  "sleep_start": null,
-  "sleep_end": null,
-  "pre_wake_hr": null,
-  "pre_wake_hr_at": null,
-  "resting_hr": 49,
+  "sleep_start": "2026-12-23T22:07:05+09:00",
+  "sleep_end": "2026-12-24T06:00:04+09:00",
+  "pre_wake_hr": 51,
+  "pre_wake_hr_at": "2026-12-24T06:00:00+09:00",
+  "resting_hr": 46,
   "resting_hr_history": [
     {
       "date": "2026-12-17",
@@ -42,5 +42,5 @@
       "pre_wake_hr": 49
     }
   ],
-  "fetched_at": "2026-12-24T05:31:45.398517+09:00"
+  "fetched_at": "2026-12-24T10:15:19.520426+09:00"
 }
