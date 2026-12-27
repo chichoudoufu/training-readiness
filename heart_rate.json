@@ -4,7 +4,7 @@
   "sleep_end": null,
   "pre_wake_hr": null,
   "pre_wake_hr_at": null,
-  "resting_hr": 54,
+  "resting_hr": 53,
   "resting_hr_history": [
     {
       "date": "2026-12-20",
@@ -42,5 +42,5 @@
       "pre_wake_hr": 62
     }
   ],
-  "fetched_at": "2026-12-27T06:37:39.959113+09:00"
+  "fetched_at": "2026-12-27T09:28:08.833643+09:00"
 }
