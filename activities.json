@@ -1,5 +1,17 @@
 [
   {
+    "type": "仮想サイクリング",
+    "date": "2026-12-29",
+    "dist": 9.517,
+    "time": 18.87,
+    "avgHR": 120,
+    "maxHR": 167,
+    "np": 169,
+    "tss": 0.0,
+    "p20": null,
+    "name": "Ternat 仮想サイクリング"
+  },
+  {
     "type": "resort_snowboarding",
     "date": "2026-12-28",
     "dist": 8.02,
@@ -3966,30 +3978,6 @@
     "time": 59.36,
     "avgHR": 106,
     "maxHR": 151,
-    "np": null,
-    "tss": 0.0,
-    "p20": null,
-    "name": "プールスイム"
-  },
-  {
-    "type": "筋力トレーニング",
-    "date": "2026-07-31",
-    "dist": 0.0,
-    "time": 19.09,
-    "avgHR": 90,
-    "maxHR": 134,
-    "np": null,
-    "tss": 0.0,
-    "p20": null,
-    "name": "筋トレ"
-  },
-  {
-    "type": "プールスイム",
-    "date": "2026-07-31",
-    "dist": 0.5,
-    "time": 13.01,
-    "avgHR": 109,
-    "maxHR": 130,
     "np": null,
     "tss": 0.0,
     "p20": null,
